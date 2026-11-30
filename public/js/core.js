@@ -704,7 +704,7 @@ export function makeChart(canvas, config) {
       plugins: {
         legend: { display: leyendaAuto, labels: { color: text, boxWidth: 8, boxHeight: 8, usePointStyle: true, pointStyle: 'circle', padding: 14, font: { size: 11.5, weight: '600' } }, ...(config.options?.plugins?.legend || {}) },
         tooltip: {
-          backgroundColor: 'rgba(10, 26, 39, .96)', titleColor: '#FFFFFF', bodyColor: '#D7E1EA',
+          backgroundColor: 'rgba(17, 17, 19, .96)', titleColor: '#FFFFFF', bodyColor: '#E2E2E5',
           titleFont: { size: 12.5, weight: '700' }, bodyFont: { size: 12, weight: '500' },
           padding: { x: 12, y: 10 }, cornerRadius: 10, caretSize: 6, boxPadding: 6, usePointStyle: true, animation: { duration: 140 },
           borderColor: 'rgba(255, 255, 255, .14)', borderWidth: 1,
