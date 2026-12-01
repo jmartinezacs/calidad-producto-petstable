@@ -7,6 +7,7 @@ import {
   BASE, EN_PORTAL, K_REMEMBER, K_THEME,
   registrarServiceWorker,
 } from './core.js';
+import { invitarAvisos } from './core.js';
 import dashboard from './modules/dashboard.js';
 import lotes from './modules/lotes.js';
 import resultados from './modules/resultados.js';
@@ -171,6 +172,8 @@ function montarPantallaCompleta() {
 }
 
 function startApp() {
+  // Invitación a activar las notificaciones (solo fuera del portal)
+  setTimeout(() => invitarAvisos().catch(() => {}), 2500);
   hideSplash();
   $('#login').classList.add('hidden');
   $('#app').classList.remove('hidden');
