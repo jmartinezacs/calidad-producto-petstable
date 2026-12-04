@@ -528,7 +528,7 @@ const charts = new Set();
 const chartConfigs = new WeakMap();
 export function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 // Colores distintos para cada barra o segmento (no se repiten mientras alcancen)
-export const PALETTE = ['#7E22CE', '#1BC7C7', '#F58020', '#16A34A', '#DB2777', '#2563EB', '#CA8A04', '#0891B2', '#DC2626', '#65A30D',
+export const PALETTE = ['#F58020', '#1BC7C7', '#7E22CE', '#16A34A', '#DB2777', '#2563EB', '#CA8A04', '#0891B2', '#DC2626', '#65A30D',
   '#C2410C', '#0D9488', '#E8890C', '#4F46E5', '#BE185D', '#475569'];
 // Categorías sin color propio: paleta validada para daltonismo, en orden y nunca cíclica
 // (de la novena en adelante, gris neutro). Las recetas, áreas y estados conservan su color de negocio.
@@ -651,8 +651,32 @@ const centroDona = {
     ctx.restore();
   },
 };
+// Gráficas con muchas categorías: en la tarjeta se ven unas cuantas barras (o meses) y el resto se
+// desplaza; al ampliarla (pantalla completa) se ven todas. Pastel y dona no cambian.
+function graficaDesplazable(canvas, config) {
+  if (canvas.dataset.zoom) return;
+  let inner = canvas.parentElement?.classList.contains('chart-inner') ? canvas.parentElement : null;
+  const box = inner ? inner.parentElement : canvas.parentElement;
+  if (!box) return;
+  const tipos = [config.type, ...(config.data?.datasets || []).map((d) => d.type)].filter(Boolean);
+  const n = config.data?.labels?.length || 0, horiz = config.options?.indexAxis === 'y';
+  const conEjes = !tipos.some((t) => ['pie', 'doughnut', 'polarArea', 'radar', 'bubble', 'scatter'].includes(t));
+  const paso = horiz ? 34 : tipos.includes('bar') ? 56 : 44;
+  const disponible = horiz ? box.clientHeight : box.clientWidth;
+  const necesario = n * paso + (horiz ? 70 : 90);
+  const quitar = () => { if (inner) { inner.replaceWith(canvas); inner = null; } box.classList.remove('chart-desliza', 'chart-desliza-h', 'chart-desliza-v'); };
+  if (!conEjes || !n || !disponible || necesario <= disponible + 8) { quitar(); return; }
+  if (!inner) { inner = document.createElement('div'); inner.className = 'chart-inner'; canvas.replaceWith(inner); inner.append(canvas); }
+  inner.style.cssText = horiz ? `position:relative;width:100%;height:${necesario}px` : `position:relative;height:100%;width:${necesario}px`;
+  box.classList.add('chart-desliza', horiz ? 'chart-desliza-v' : 'chart-desliza-h');
+  if (!box.dataset.desliza) {
+    box.dataset.desliza = '1';
+    box.addEventListener('scroll', () => { const v = box.classList.contains('chart-desliza-v'); box.classList.toggle('al-final', v ? box.scrollTop + box.clientHeight >= box.scrollHeight - 4 : box.scrollLeft + box.clientWidth >= box.scrollWidth - 4); }, { passive: true });
+  }
+}
 export function makeChart(canvas, config) {
   if (!window.Chart || !canvas) return null;
+  graficaDesplazable(canvas, config);
   const muted = cssVar('--muted') || '#687B8C', line = cssVar('--line') || '#E3EAEF', text = cssVar('--text') || '#172431';
   window.Chart.defaults.font.family = 'Inter, Segoe UI, system-ui, sans-serif';
   window.Chart.defaults.color = muted;
