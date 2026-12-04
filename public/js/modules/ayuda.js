@@ -35,7 +35,7 @@ const TEMAS = [
     ['¿Cómo encuentro un lote?', 'Usa el buscador (número de lote o folio del certificado) y los filtros por **receta**, **estado** y **periodo**. Los indicadores de colores de la parte superior también filtran por estado al pulsarlos.'],
     ['¿Qué significan los estados de un lote?', '- **En proceso:** faltan análisis por capturar o evaluar.\n- **Listo para liberar:** todos los análisis requeridos cumplen.\n- **No conforme:** al menos un análisis no cumple la especificación.\n- **Liberado:** se liberó y tiene folio de certificado con sus firmas.'],
     ['¿Puedo borrar un lote?', 'Solo un administrador. Se eliminan el lote, todos sus resultados y el registro de su liberación; la acción no se puede deshacer.'],
-    ['¿Puedo exportar los lotes?', 'Sí. **Exportar** genera un archivo CSV compatible con Excel con los lotes y resultados que coinciden con los filtros.'],
+    ['¿Puedo exportar los lotes?', 'Sí. **Exportar** genera un archivo de Excel (.xlsx, también se abre en Google Sheets) con los lotes y resultados que coinciden con los filtros.'],
   ] },
   { id: 'analisis', ico: 'list-checks', ilus: 'fisicoquimicos', titulo: 'Captura de análisis', preguntas: [
     ['¿Qué áreas de análisis existen?', '- **Bromatológico:** proteínas, grasas y cenizas.\n- **Fisicoquímico:** pH y humedad.\n- **Microbiológico:** coliformes totales, Salmonella, hongos y levaduras, mesófilos aerobios.\n- **Sensorial:** olor, color, sabor y textura.\nLos administradores pueden agregar métodos o áreas nuevas.'],
@@ -89,7 +89,7 @@ const TEMAS = [
 ];
 
 // ---------------- Instalación ----------------
-const C = { navy: '#0B1E2D', navy2: '#1D4260', orange: '#7E22CE', orangeSoft: '#E9D5FF', turq: '#0FA3A6', bg: '#F4F7FA', line: '#D5DEE6', muted: '#8A99A8', txt: '#1F2D3A', white: '#FFFFFF' };
+const C = { navy: '#0B1E2D', navy2: '#1D4260', orange: '#F58020', orangeSoft: '#FFE7D1', turq: '#0FA3A6', bg: '#F4F7FA', line: '#D5DEE6', muted: '#8A99A8', txt: '#1F2D3A', white: '#FFFFFF' };
 const URL_APP = location.host || 'liberacion-de-producto';
 const appIcon = () => document.querySelector('img.app-icon')?.src || '';
 

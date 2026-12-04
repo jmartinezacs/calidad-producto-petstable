@@ -10,8 +10,7 @@ import {
   fmtDate, fmtDateTime, fmtNum, todayISO, fechaLote, loteDesdeFecha, mesLargo, dictamenPill, refLabel, resultadoTxt, tipoLabel, criterio,
   getCatalogos, invalidarCatalogos, fetchAll, toCSV, descargar, debounce, sanitizeSearch, ganchos, estadoLote, estadoPill, ESTADOS_LOTE,
   puedeCapturar, puedeLiberar, recetaTxt, roleLabel, getDirectorio, avatarHTML, puedeElegirFirmas, FIRMAS, especieIco, especieHTML, avisar, PROTEINAS, proteinaHTML,
-  emoji, ilusArea, ILUS_ESTADO,
-} from '../core.js';
+  emoji, ilusArea, ILUS_ESTADO, ICONO_SHEETS } from '../core.js';
 import { generarCertificado } from './certificado.js';
 
 const POR_PAGINA = 12;
@@ -27,7 +26,7 @@ export default {
         <div><span class="eyebrow">Calidad de producto</span><h1>Lotes y liberación</h1>
           <p>Un lote se libera cuando todos sus análisis cumplen.</p></div>
         <div class="page-actions">
-          <button class="btn c-sheets" data-l="csv">${icon('file-spreadsheet')} Exportar</button>
+          <button class="btn btn-sheets" data-l="csv">${ICONO_SHEETS} Exportar</button>
           <button class="btn primary" data-l="nuevo">${icon('plus')} Nuevo lote</button>
         </div>
       </section>

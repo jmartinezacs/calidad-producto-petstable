@@ -411,7 +411,7 @@ const claveArea = (cat, nombre) => {
   while (cat.areas.some((x) => x.id === id)) id = `${base}_${i++}`;
   return id;
 };
-const COLORES_AREA = ['#9333EA', '#2563EB', '#DB2777', '#CA8A04', '#0891B2', '#16A34A', '#DC2626', '#4F46E5'];
+const COLORES_AREA = ['#FF9A2F', '#2563EB', '#DB2777', '#CA8A04', '#0891B2', '#16A34A', '#DC2626', '#4F46E5'];
 
 function areaForm(cat, a = null) {
   const color0 = a?.color || COLORES_AREA[cat.areas.length % COLORES_AREA.length];

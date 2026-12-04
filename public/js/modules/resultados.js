@@ -7,8 +7,7 @@
 import {
   esc, icon, refreshIcons, toast, emptyState, errorState, fmtDate, fmtNum, todayISO, fechaLote,
   dictamenPill, refLabel, resultadoTxt, tipoLabel, criterio, getCatalogos, getResultados, makeChart, destroyCharts,
-  toCSV, descargar, cssVar, fmtValor, prefs, mesLargo, recetaTxt, getDirectorio, personaHTML, especieIco, especieImg,
-} from '../core.js';
+  toCSV, descargar, cssVar, fmtValor, prefs, mesLargo, recetaTxt, getDirectorio, personaHTML, especieIco, especieImg, ICONO_SHEETS } from '../core.js';
 
 const POR_PAGINA = 20;
 let root = null, token = 0, filas = [], pagina = 1, cat = null, dir = null;
@@ -20,7 +19,7 @@ export default {
       <section class="page-intro">
         <div><span class="eyebrow">Calidad de producto</span><h1>Resultados</h1>
           <p>Tendencia por receta, área y método.</p></div>
-        <div class="page-actions"><button class="btn c-sheets" data-r="csv">${icon('file-spreadsheet')} Exportar</button></div>
+        <div class="page-actions"><button class="btn btn-sheets" data-r="csv">${ICONO_SHEETS} Exportar</button></div>
       </section>
       <div class="card filtros-card">
         <div class="filtros">
@@ -305,7 +304,7 @@ function dibujar(id, items0) {
     datasets.push(linea(`${nombre} (${fmtValor(ref)})`, ref, rojo, [7, 5])); refs.push(ref);
     if (p === 'rango' && m.valor_referencia_max !== null) {
       const mx = Number(m.valor_referencia_max);
-      datasets.push(linea(`Límite superior (${fmtValor(mx)})`, mx, '#9333EA', [7, 5])); refs.push(mx);
+      datasets.push(linea(`Límite superior (${fmtValor(mx)})`, mx, '#FF9A2F', [7, 5])); refs.push(mx);
     }
   }
   const vals = valores.filter((v) => v !== null);
