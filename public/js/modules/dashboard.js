@@ -126,8 +126,8 @@ function contenido(cat, lotes, rs) {
     <div class="grid grid-4 kx-grid">
       ${kpiHTML({ tono: 'orange', ilus: 'n_lotes', label: 'Lotes analizados', valor: fmtNum(lotes.length), desc: 'Registrados en el periodo', go: '#/lotes' })}
       ${kpiHTML({ tono: 'blue', ilus: 'liberado', label: 'Lotes liberados', valor: fmtNum(n('liberado')), desc: `${pct(n('liberado'), lotes.length)} de los lotes del periodo`, go: '#/lotes?estado=liberado', barra: lotes.length ? (n('liberado') / lotes.length) * 100 : 0 })}
-      ${kpiHTML({ tono: 'green', ilus: 'activo', label: 'Cumplimiento', valor: pct(ok, ok + no), desc: `${fmtNum(ok)} de ${fmtNum(ok + no)} análisis evaluados cumplen`, go: '#/resultados', barra: ok + no ? (ok / (ok + no)) * 100 : null, texto: !(ok + no) })}
-      ${kpiHTML({ tono: 'red', ilus: 'no_conforme', label: 'Fuera de especificación', valor: fmtNum(no), desc: 'Análisis que no cumplen', go: '#/lotes?estado=no_conforme' })}
+      ${kpiHTML({ tono: 'green', ilus: 'aprobada', label: 'Cumplimiento', valor: pct(ok, ok + no), desc: `${fmtNum(ok)} de ${fmtNum(ok + no)} análisis evaluados cumplen`, go: '#/resultados', barra: ok + no ? (ok / (ok + no)) * 100 : null, texto: !(ok + no) })}
+      ${kpiHTML({ tono: 'red', ilus: 'rechazada', label: 'Fuera de especificación', valor: fmtNum(no), desc: 'Análisis que no cumplen', go: '#/lotes?estado=no_conforme' })}
     </div>
     <div class="grid grid-3 mt">
       ${statusCard(n('listo') ? 'ok' : '', 'Listos para liberar', puedeLiberar() ? 'Todos sus análisis cumplen: puedes liberarlos' : 'Esperan la liberación de la Jefatura de calidad', n('listo'), '#/lotes?estado=listo', 'listo_liberar')}
