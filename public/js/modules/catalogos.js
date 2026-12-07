@@ -7,7 +7,7 @@
 import {
   sb, state, esc, icon, refreshIcons, toast, errMsg, openModal, confirmDialog, checkForm, emptyState, errorState, fmtNum,
   getCatalogos, invalidarCatalogos, refLabel, tipoLabel, criterio, PARAMETROS, PARAM_A_LIMITE, UNIDADES, prefs, fetchAll,
-  ESPECIES, especieHTML, recetaTxt, opcionCheck, PROTEINAS, proteinaHTML, emoji, navigate,
+  ESPECIES, especieHTML, recetaTxt, opcionCheck, PROTEINAS, proteinaHTML, emoji, navigate, kpiHTML, animarCifras,
 } from '../core.js';
 
 let root = null, token = 0, tab = 'recetas';
@@ -24,7 +24,7 @@ export default {
           <p>Qué se analiza en cada lote y quién lo captura.</p></div>
         <div class="page-actions" id="cat-acts"></div>
       </section>
-      <div class="cat-res" id="cat-res" aria-label="Resumen de catálogos"></div>
+      <div class="pt-kpis" id="cat-res" aria-label="Resumen de catálogos"></div>
       <div class="tabs" role="tablist">
         <button data-tab="recetas" role="tab">${icon('book-open')} Recetas</button>
         <button data-tab="metodos" role="tab">${icon('flask-round')} Métodos</button>
@@ -73,8 +73,9 @@ function pintarResumen(cat) {
     ['areas', 'microbiologia', 'Áreas de análisis', cat.areas.filter((a) => a.activa !== false).length, 'Activas para liberar', '#7C3AED'],
     ['puestos', 'puesto', 'Puestos que capturan', cat.puestos.filter((p) => p.activo && (p.areas_captura || []).length).length, `${fmtNum(cat.puestos.length)} puestos en total`, '#0E9F9F'],
   ];
-  box.innerHTML = items.map(([k, il, label, n, sub, color]) => `<button type="button" class="cat-kpi ${k === tab ? 'on' : ''}" style="--ac:${color}" ${k === 'puestos' ? (state.isAdmin ? 'data-ir="#/usuarios"' : 'disabled') : `data-tab="${k}"`}>
-    <span class="cat-kpi-ico">${emoji(il)}</span><span class="cat-kpi-txt"><small>${esc(label)}</small><b data-cifra>${fmtNum(n)}</b><span>${esc(sub)}</span></span></button>`).join('');
+  const TONO = { recetas: 'orange', metodos: 'blue', areas: 'violet', puestos: 'teal' };
+  box.innerHTML = items.map(([k, il, label, n, sub]) => kpiHTML({ tono: TONO[k], ilus: il, label, valor: fmtNum(n), desc: sub, go: k === 'puestos' ? (state.isAdmin ? '#/usuarios' : 'areas') : k })).join('');
+  animarCifras(box);
 }
 const estadoPill = (v, f = false) => (v ? `<span class="pill ok">${f ? 'Activa' : 'Activo'}</span>` : `<span class="pill gray">${f ? 'Inactiva' : 'Inactivo'}</span>`);
 const acciones = (botones) => (state.isAdmin ? `<td class="actions" data-label="Acciones"><div class="td-in"><div class="row-actions">${botones}</div></div></td>` : '');
@@ -140,6 +141,8 @@ function areasHTML(cat) {
 }
 
 async function onClick(e) {
+  const kg = e.target.closest('#cat-res .kx[data-go]');
+  if (kg) { if (kg.dataset.go.startsWith('#')) { prefs.set('brom.usr.tab', 'puestos'); navigate(kg.dataset.go); } else { tab = kg.dataset.go; pintar(); } return; }
   const tb = e.target.closest('[data-tab]');
   if (tb) { tab = tb.dataset.tab; pintar(); return; }
   if (e.target.closest('[data-ir]')) { prefs.set('brom.usr.tab', 'puestos'); navigate('#/usuarios'); return; }
