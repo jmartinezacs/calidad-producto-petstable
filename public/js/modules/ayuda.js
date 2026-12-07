@@ -146,7 +146,7 @@ const INSTALAR = [
     ['¡Listo!', 'Abre **Liberación** desde el ícono de tu pantalla de inicio, como cualquier otra aplicación.',
       () => telefono(pantallaInicio())],
   ] },
-  { id: 'ios', ico: 'tablet-smartphone', ilus: 'tableta', titulo: 'iPhone o iPad', sub: 'Safari', pasos: [
+  { id: 'ios', ico: 'tablet-smartphone', ilus: 'celular', titulo: 'iPhone o iPad', sub: 'Safari', pasos: [
     ['Toca «Compartir»', 'Abre la aplicación en **Safari** y toca el botón **Compartir** (el cuadro con la flecha hacia arriba) en la barra inferior.',
       () => telefono(`${paginaApp(36, 238)}<rect x="51" y="244" width="138" height="40" rx="0" fill="${C.white}"/><rect x="62" y="248" width="116" height="10" rx="5" fill="${C.bg}"/>${T(120, 255.5, URL_APP, 5.2, C.muted, 400, 'middle')}
         ${[72, 96, 144, 168].map((x) => `<rect x="${x - 4}" y="265" width="8" height="8" rx="2" fill="none" stroke="${C.turq}" stroke-width="1.3"/>`).join('')}

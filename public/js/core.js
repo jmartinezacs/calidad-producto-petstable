@@ -80,7 +80,7 @@ export function refreshIcons() { try { window.lucide?.createIcons(); } catch { /
 // (256 × 256, fondo transparente; ver el README de esa carpeta). Solo se usan los nombres listados en
 // ICONOS_3D; los demás conservan su ilustración. Si una imagen no carga, vuelve sola a la ilustración.
 export const ICONOS_3D = new Set([ // Paquete de imágenes realistas (v1, 43 imágenes)
-  'activo', 'almacenamiento', 'bromatologico', 'calendario', 'camara', 'celular', 'certificado', 'cohete', 
+  'activo', 'almacenamiento', 'bromatologico', 'buscar_vacio', 'calendario', 'camara', 'celular', 'certificado', 'cohete', 
   'correo', 'en_captura', 'firma', 'fisicoquimicos', 'folio', 'gafete', 'huella', 'inactivo', 'liberado', 
   'libro', 'listo_liberar', 'llave', 'microbiologia', 'monitor', 'n_alerta', 'n_avisos', 'n_ayuda', 
   'n_bitacora', 'n_catalogos', 'n_lotes', 'n_panel', 'n_perfil', 'n_recetas', 'n_resultados', 'n_usuarios', 
@@ -511,7 +511,7 @@ export function bindCounters(root) {
 // Ícono lucide → ilustración a color de 60 px (los que no estén en el mapa conservan el ícono)
 const ILUS_VACIO = {
   'book-open': 'n_recetas', 'book-x': 'libro', briefcase: 'puesto', 'flask-conical': 'n_lotes', 'flask-round': 'fisicoquimicos', history: 'n_bitacora',
-  inbox: 'paquete', layers: 'n_catalogos', 'line-chart': 'n_resultados', 'search-x': 'paquete', 'shield-check': 'activo', table: 'n_resultados', users: 'personas',
+  inbox: 'paquete', layers: 'n_catalogos', 'line-chart': 'n_resultados', 'search-x': 'buscar_vacio', 'shield-check': 'activo', table: 'n_resultados', users: 'personas',
 };
 export function emptyState({ ico = 'inbox', title, text = '', action = '' }) {
   const il = ILUS_VACIO[ico];
