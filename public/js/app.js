@@ -8,6 +8,7 @@ import {
   registrarServiceWorker,
 } from './core.js';
 import { invitarAvisos } from './core.js';
+import { montarAccesos } from './core.js';
 import dashboard from './modules/dashboard.js';
 import lotes from './modules/lotes.js';
 import resultados from './modules/resultados.js';
@@ -171,6 +172,15 @@ function montarPantallaCompleta() {
   document.addEventListener('keydown', auto, true);
 }
 
+// Menú de accesos del botón «+» (marca.css §31, montarAccesos de core.js): primero el registro nuevo, luego las vistas principales
+function accesosApp() {
+  const crear = [{ l: 'Nuevo lote', ico: 'flask-conical', accion: 'fab-lote' }];
+  const fuera = ['panel', 'perfil', 'ayuda', 'usuarios', 'bitacora', 'importar'];
+  const vistas = Object.entries(ROUTES).filter(([k, r]) => allowed(k) && !r.oculto && !fuera.includes(k))
+    .map(([k, r]) => ({ l: r.label, ico: r.icon, go: `#/${k}` }));
+  return [...crear.filter(Boolean), ...vistas].slice(0, 6);
+}
+
 function startApp() {
   // Invitación a activar las notificaciones (solo fuera del portal)
   setTimeout(() => invitarAvisos().catch(() => {}), 2500);
@@ -182,6 +192,7 @@ function startApp() {
   $('#top-name').textContent = p.nombre;
   $('#top-role').textContent = roleLabel(p.rol);
   buildNav();
+  montarAccesos(accesosApp());
   updateThemeButton();
   if (!booted) {
     booted = true;
